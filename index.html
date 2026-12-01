@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8fd3f4" />
+    <meta
+      name="description"
+      content="Save the Pets — draw a line to shield the puppy from bees, spikes, water, lava and bombs."
+    />
+    <title>Save the Pets</title>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="game" aria-label="Save the Pets play area"></canvas>
+
+      <!-- ============================== HUD ============================== -->
+      <div id="hud" class="hud hidden" aria-hidden="true">
+        <div class="hud-top">
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">❚❚</button>
+          <div class="pill" id="level-pill">Level 1</div>
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
+        </div>
+
+        <div class="timer-wrap" id="timer-wrap">
+          <svg viewBox="0 0 120 120" class="timer-ring" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="timer-arc" cx="60" cy="60" r="52" />
+          </svg>
+          <span id="timer-text">10</span>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="ink-row">
+            <span class="ink-label">INK</span>
+            <div class="ink-bar">
+              <div class="ink-fill" id="ink-fill"></div>
+            </div>
+            <span class="ink-stars" id="ink-stars">★★★</span>
+          </div>
+          <div class="actions">
+            <button id="btn-hint" class="ghost-btn" type="button">Hint</button>
+            <button id="btn-restart" class="ghost-btn" type="button">Restart</button>
+            <button id="btn-skip" class="ghost-btn" type="button">Skip</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================= MENU ============================= -->
+      <div id="screen-menu" class="screen">
+        <div class="card menu-card">
+          <h1 class="logo">Save the <span>Pets</span></h1>
+          <p class="tagline">One line. One very good dog.</p>
+          <div class="dog-badge" aria-hidden="true">🐶</div>
+          <button id="btn-play" class="primary-btn" type="button">Play</button>
+          <button id="btn-levels" class="secondary-btn" type="button">Levels</button>
+          <p class="hint-text">Drag to draw a barrier. Keep the pup safe until the timer runs out.</p>
+          <p class="star-total" id="menu-stars"></p>
+        </div>
+      </div>
+
+      <!-- ========================= LEVEL SELECT ========================= -->
+      <div id="screen-levels" class="screen hidden">
+        <div class="card levels-card">
+          <div class="card-head">
+            <h2>Levels</h2>
+            <button id="btn-levels-back" class="icon-btn dark" type="button" aria-label="Back">✕</button>
+          </div>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+      </div>
+
+      <!-- ============================ PAUSE ============================= -->
+      <div id="screen-pause" class="screen hidden">
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">Restart</button>
+          <button id="btn-pause-levels" class="secondary-btn" type="button">Levels</button>
+        </div>
+      </div>
+
+      <!-- ============================= WIN ============================== -->
+      <div id="screen-win" class="screen hidden">
+        <div class="card">
+          <h2>Level Cleared!</h2>
+          <div class="big-stars" id="win-stars"></div>
+          <p class="sub" id="win-sub">Barrier held.</p>
+          <button id="btn-next" class="primary-btn" type="button">Next Level</button>
+          <button id="btn-replay" class="secondary-btn" type="button">Replay</button>
+          <button id="btn-win-levels" class="secondary-btn" type="button">Levels</button>
+        </div>
+      </div>
+
+      <!-- ============================= LOSE ============================= -->
+      <div id="screen-lose" class="screen hidden">
+        <div class="card">
+          <h2>Oh no!</h2>
+          <div class="sad-dog" aria-hidden="true">🐕</div>
+          <p class="sub" id="lose-sub">The pup got hit. Try a different line.</p>
+          <button id="btn-retry" class="primary-btn" type="button">Try Again</button>
+          <button id="btn-lose-levels" class="secondary-btn" type="button">Levels</button>
+        </div>
+      </div>
+
+      <!-- ============================ SPLASH ============================ -->
+      <div id="screen-splash" class="screen splash hidden">
+        <div class="splash-inner">
+          <p class="splash-kicker">Level</p>
+          <p class="splash-num" id="splash-num">1</p>
+          <p class="splash-go">Draw your line!</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "save-the-pets",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A faithful browser recreation of the puzzle game Save the Pets (draw a line to protect the dog).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}
